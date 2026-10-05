@@ -1,0 +1,11 @@
+[[ssh-keys]]
+item = "ssh_key_unifi"
+
+[[ssh-keys]]
+item = "ssh_key_github_duffpop"
+
+[[ssh-keys]]
+item = "ssh_key_unraid"
+
+[[ssh-keys]]
+item = "ssh_key_pikvm"

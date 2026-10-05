@@ -1,0 +1,130 @@
+# Homebrew packages for macOS, rendered into ~/.config/homebrew/Brewfile.
+# Every Mac gets `common`, plus the layer matching its machine type
+# (chosen at `chezmoi init`, stored in ~/.config/chezmoi/chezmoi.toml).
+#
+# `dot status` lists anything installed that isn't listed here.
+# Linux and Coder workspaces use mise instead: ~/.config/mise/conf.d/linux.toml.
+brew:
+  taps:
+    - domt4/autoupdate
+  common:
+    brews:
+      - atuin
+      - bat
+      - biome
+      - btop
+      - can1357/tap/omp
+      - chezmoi
+      - coreutils
+      - fd
+      - felixkratz/formulae/borders
+      - fish
+      - fisher
+      - fzf
+      - gcc
+      - git-delta
+      - kimi-code
+      - lazygit
+      - less
+      - lsd
+      - mas
+      - micro
+      - mise
+      - neovim
+      - npm-check-updates
+      - pinentry-mac
+      - procs
+      - quien
+      - ripgrep
+      - starship
+      - supabase/tap/supabase
+      - taproom
+      - tealdeer
+      - tldx
+      - tree
+      - wget
+      - yazi
+      - zoxide
+    casks:
+      - 1password@beta
+      - 1password-cli
+      - alt-tab
+      - arc
+      - betterdisplay
+      - chatgpt
+      - claude
+      - claude-code@latest
+      - codex
+      - font-monaspace
+      - font-monaspace-nf
+      - font-monaspace-var
+      - ghostty
+      - helium-browser
+      - homebrew-app
+      - homerow
+      - iina
+      - iterm2@beta
+      - karabiner-elements
+      - middle
+      - nikitabobko/tap/aerospace
+      - notion
+      - notion-calendar
+      - obsidian
+      - orbstack
+      - orion
+      - raycast
+      - rectangle-pro
+      - shottr
+      - slack
+      - tailscale-app
+      - thaw@beta
+      - visual-studio-code@insiders
+      - xcodes-app
+      - zed
+      - zen
+      - zoom
+    mas:
+      Kagi for Safari: 1622835804
+      Keynote: 361285480
+      Numbers: 361304891
+      Pages: 361309726
+      TestFlight: 899247664
+      Xcode: 497799835
+  personal:
+    brews:
+      - as-foss/mandible/mandible
+      - cloudflare-speed-cli
+      - hyperb1iss/tap/unifly
+      - netwatch
+      - rustscan
+      - sniffnet
+      - spotify_player
+      - tiger-vnc
+      - whosthere
+    casks:
+      - adobe-creative-cloud
+      - bambu-studio
+      - blender
+      - crystalfetch
+      - discord
+      - ente-auth
+      - fastmail
+      - maestral
+      - parallels
+      - pikachuexe/freetube/pikachuexe-freetube
+      - setapp
+      - sketchup
+      - spotify
+      - stremio
+      - vorssaint
+      - whatsapp@beta
+    mas:
+      Mactracker: 430255202
+      NextDNS: 1464122853
+      Parcel: 375589283
+  work:
+    brews:
+      - coder/coder/coder
+    casks:
+      - coder/coder/coder-desktop
+    mas: {}

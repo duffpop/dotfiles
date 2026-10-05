@@ -1,0 +1,20 @@
+{{ if ne .chezmoi.os "darwin" -}}
+.1password
+.config/1Password
+.config/borders
+.config/fish-ai.ini
+.config/ghostty
+.config/homebrew
+.config/karabiner
+.config/mise/config.toml
+.config/zed
+.profile
+.ssh
+.zprofile
+.zshenv
+.zshrc
+{{ end -}}
+{{ if ne .chezmoi.os "linux" -}}
+.bashrc
+.config/mise/conf.d
+{{ end -}}

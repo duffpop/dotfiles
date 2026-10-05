@@ -1,0 +1,11 @@
+{{ if eq .chezmoi.os "darwin" -}}
+{{- $macos := joinPath .chezmoi.workingTree "macos" -}}
+#!/bin/bash
+# Re-runs whenever macos/defaults.conf or a sidecar plist changes.
+# defaults.conf: {{ include (joinPath $macos "defaults.conf") | sha256sum }}
+{{ range glob (joinPath $macos "plists/*/*.plist") -}}
+# {{ base . }}: {{ include . | sha256sum }}
+{{ end -}}
+set -euo pipefail
+/usr/bin/python3 {{ joinPath $macos "defaults.py" | quote }} apply
+{{ end -}}

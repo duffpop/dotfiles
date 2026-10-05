@@ -1,0 +1,28 @@
+[user]
+	name = duffpop
+	email = 45819703+duffpop@users.noreply.github.com
+[http]
+	postBuffer = 1048576000
+	maxRequestBuffer = 100M
+[core]
+	compression = 4
+	excludesfile = ~/.gitignore
+  ; pager = delta
+  pager = bat
+	; editor = code -r -w
+[pull]
+	rebase = false
+[diff]
+    guitool = vscode
+[difftool "vscode"]
+    cmd = code --wait --diff $LOCAL $REMOTE
+[include]
+    path = ~/.config/delta/dracula.gitconfig
+[delta]
+    features = dracula
+    side-by-side = true
+# Machine-local overrides (e.g. work email, signing key); not in the repo.
+# Last so it wins.
+[include]
+    path = ~/.gitconfig.local
+

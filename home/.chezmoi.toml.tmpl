@@ -1,0 +1,18 @@
+{{- /* Coder workspaces are detected from the agent's environment and never prompt. */ -}}
+{{- $coder := or (eq (env "CODER") "true") (ne (env "CODER_WORKSPACE_NAME") "") -}}
+{{- $machine := "work" -}}
+{{- if not $coder -}}
+{{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "personal" "work") "personal" -}}
+{{- end -}}
+# Generated from home/.chezmoi.toml.tmpl by `chezmoi init`.
+sourceDir = {{ .chezmoi.workingTree | quote }}
+# Plain files become symlinks into the repo, so apps that edit their own
+# config (Ghostty, Zed, btop, lazy.nvim, fisher) change the repo directly.
+mode = "symlink"
+
+[data]
+machine = {{ $machine | quote }}
+coder = {{ $coder }}
+
+[diff]
+exclude = ["scripts"]

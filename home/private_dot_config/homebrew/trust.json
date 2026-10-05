@@ -1,0 +1,19 @@
+{
+  "trustedtaps": [
+    "dracula/install",
+    "felixkratz/formulae",
+    "nikitabobko/tap",
+    "pikachuexe/freetube",
+    "retlehs/tap"
+  ],
+  "trustedformulae": [
+    "as-foss/mandible/mandible",
+    "can1357/tap/omp",
+    "hyperb1iss/tap/unifly",
+    "kavehtehrani/tap/cloudflare-speed-cli",
+    "supabase/tap/supabase"
+  ],
+  "trustedcommands": [
+    "domt4/autoupdate/autoupdate"
+  ]
+}

@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Re-runs whenever the rendered Brewfile changes.
+# Brewfile hash: {{ includeTemplate "Brewfile" . | sha256sum }}
+set -euo pipefail
+
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  echo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
+
+# Installs what's missing; doesn't upgrade or remove anything.
+brew bundle install --no-upgrade --file="$HOME/.config/homebrew/Brewfile"
+{{ end -}}

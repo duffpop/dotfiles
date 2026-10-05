@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# dot: day-to-day dotfiles commands on top of chezmoi.
+#
+#   dot                  what changed: files, repo, macOS defaults, Homebrew
+#   dot save [msg]       pull local changes into the repo, commit, push
+#   dot sync [msg]       save, then pull from GitHub and apply
+#   dot defaults CMD     macOS defaults: status | capture | apply | add | discover
+#   dot <anything else>  passed to chezmoi (dot diff, dot apply, dot cd, ...)
+set -euo pipefail
+
+repo=$(chezmoi execute-template '{{ .chezmoi.workingTree }}')
+brewfile="$HOME/.config/homebrew/Brewfile"
+is_mac() { [ "$(uname)" = Darwin ]; }
+defaults_py() { /usr/bin/python3 "$repo/macos/defaults.py" "$@"; }
+heading() { printf '\n\033[1m== %s\033[0m\n' "$1"; }
+
+brew_extras() {
+  # `cleanup` without --force only reports; keep the uninstall/untap lines.
+  brew bundle cleanup --file="$brewfile" 2>/dev/null |
+    awk '/^Would (uninstall|untap|zap)/{show=1; print; next} /^Would/{show=0} show' || true
+}
+
+cmd_status() {
+  heading "Files (chezmoi status; 2nd column M = edited on this machine)"
+  chezmoi status || true
+  heading "Repo ($repo)"
+  git -C "$repo" status --short --branch
+  if is_mac; then
+    heading "macOS defaults"
+    defaults_py status || true
+    heading "Homebrew: installed but not in packages.yaml"
+    local extras
+    extras=$(brew_extras)
+    if [ -n "$extras" ]; then
+      echo "$extras"
+      echo "Add them to home/.chezmoidata/packages.yaml (or uninstall)."
+    else
+      echo "None."
+    fi
+  fi
+}
+
+cmd_save() {
+  # Copied files (templates/private/executables) edited in place -> repo.
+  # Symlinked files are already the repo.
+  chezmoi re-add
+  if is_mac; then defaults_py capture; fi
+  git -C "$repo" add -A
+  if git -C "$repo" diff --cached --quiet; then
+    echo "Nothing to save."
+    return 0
+  fi
+  git -C "$repo" diff --cached --stat
+  local msg="${1:-}"
+  if [ -z "$msg" ]; then
+    read -rp "Commit message (empty to leave staged): " msg
+  fi
+  [ -n "$msg" ] || return 0
+  git -C "$repo" commit -q -m "$msg"
+  if [ "${2:-}" != nopush ] && git -C "$repo" remote get-url origin >/dev/null 2>&1; then
+    git -C "$repo" push -q
+  fi
+}
+
+case "${1:-}" in
+  "" | status) cmd_status ;;
+  save) shift; cmd_save "${1:-}" ;;
+  sync)
+    shift
+    cmd_save "${1:-}" nopush
+    chezmoi update
+    if git -C "$repo" remote get-url origin >/dev/null 2>&1; then git -C "$repo" push -q; fi
+    ;;
+  defaults) shift; defaults_py "$@" ;;
+  -h | --help | help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) exec chezmoi "$@" ;;
+esac

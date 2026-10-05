@@ -1,0 +1,29 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Re-runs whenever the Linux tool list or the Ghostty terminfo changes.
+# linux.toml: {{ include "private_dot_config/mise/conf.d/linux.toml" | sha256sum }}
+# terminfo:   {{ include (joinPath .chezmoi.workingTree "linux/xterm-ghostty.terminfo") | sha256sum }}
+set -eu
+export PATH="$HOME/.local/bin:$PATH"
+
+# Base packages, only where sudo works without a password (Coder images do).
+if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl git unzip xz-utils ca-certificates ncurses-bin >/dev/null
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y -q curl git unzip xz ca-certificates ncurses
+  fi
+fi
+
+# mise installs everything else into ~/.local/share/mise; no root needed.
+if ! command -v mise >/dev/null 2>&1; then
+  curl -fsSL https://mise.run | MISE_QUIET=1 sh
+fi
+mise install --yes
+
+# Ghostty's terminfo, so TERM=xterm-ghostty works over SSH / `coder ssh`.
+if command -v tic >/dev/null 2>&1; then
+  tic -x -o "$HOME/.terminfo" {{ joinPath .chezmoi.workingTree "linux/xterm-ghostty.terminfo" | quote }}
+fi
+{{ end -}}

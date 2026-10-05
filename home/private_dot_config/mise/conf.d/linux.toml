@@ -1,0 +1,20 @@
+# CLI tools for Linux servers and Coder workspaces, installed without sudo
+# into ~/.local/share/mise by `chezmoi apply`. macOS uses Homebrew instead.
+[tools]
+"github:fish-shell/fish-shell" = "latest"
+atuin = "latest"
+bat = "latest"
+btop = "latest"
+delta = "latest"
+fd = "latest"
+fzf = "latest"
+jq = "latest"
+lazygit = "latest"
+lsd = "latest"
+micro = "latest"
+neovim = "latest"
+ripgrep = "latest"
+starship = "latest"
+tealdeer = "latest"
+yazi = "latest"
+zoxide = "latest"
