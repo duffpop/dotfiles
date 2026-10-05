@@ -1,0 +1,20 @@
+{
+  // Languages for chezmoi source names (dot_*, private_*, *.tmpl) that VS Code
+  // can't recognise. Files opened through their ~ symlink are detected normally.
+  "files.associations": {
+    "**/home/dot_bashrc": "shellscript",
+    "**/home/dot_profile": "shellscript",
+    "**/home/dot_zprofile": "shellscript",
+    "**/home/dot_zshenv": "shellscript",
+    "**/home/dot_zshrc": "shellscript",
+    "**/.chezmoiscripts/*.sh.tmpl": "shellscript",
+    "**/home/dot_gitconfig": "properties",
+    "**/home/dot_gitignore": "ignore",
+    "**/home/.chezmoiignore": "ignore",
+    "**/dot_ssh/private_config": "ssh_config",
+    "**/home/.chezmoi.toml.tmpl": "toml",
+    "**/.chezmoitemplates/Brewfile": "ruby",
+    "**/homebrew/Brewfile.tmpl": "ruby",
+    "**/private_dot_config/ghostty/config": "properties"
+  }
+}

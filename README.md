@@ -15,6 +15,7 @@ macos/defaults.py     apply / capture / status / add / discover
 macos/karabiner/      ~/.config/karabiner is a symlink to this directory
 linux/                Ghostty terminfo for remote hosts
 install.sh            bootstrap used by Coder / Codespaces / new servers
+.zed/ .vscode/       language mappings for dot_*/*.tmpl names (Neovim: chezmoi.vim)
 ```
 
 chezmoi runs in **symlink mode**: plain files in `~` are symlinks into this

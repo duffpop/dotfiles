@@ -1,0 +1,22 @@
+// Languages for chezmoi source names (dot_*, private_*, *.tmpl) that Zed
+// can't recognise. Only applies when this repo is open; files opened through
+// their ~ symlink are detected normally. Git Config/Ignore, SSH Config, TOML,
+// Ruby and Ghostty come from extensions (see auto_install_extensions in
+// ~/.config/zed/settings.json).
+{
+  "file_types": {
+    "Shell Script": [
+      "**/home/dot_bashrc",
+      "**/home/dot_profile",
+      "**/home/dot_zprofile",
+      "**/home/dot_zshenv",
+      "**/home/dot_zshrc",
+      "**/.chezmoiscripts/*.sh.tmpl"
+    ],
+    "Git Config": ["**/home/dot_gitconfig"],
+    "Git Ignore": ["**/home/dot_gitignore", "**/home/.chezmoiignore"],
+    "SSH Config": ["**/dot_ssh/private_config"],
+    "TOML": ["**/home/.chezmoi.toml.tmpl"],
+    "Ruby": ["**/.chezmoitemplates/Brewfile", "**/homebrew/Brewfile.tmpl"]
+  }
+}

@@ -21,6 +21,15 @@
       "type": "registry"
     }
   },
+  // Languages used by the dotfiles repo's .zed/settings.json file_types.
+  "auto_install_extensions": {
+    "html": true,
+    "git-firefly": true,
+    "ghostty": true,
+    "ruby": true,
+    "ssh-config": true,
+    "toml": true
+  },
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
