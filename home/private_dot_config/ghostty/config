@@ -261,7 +261,7 @@ quick-terminal-autohide = true
 quick-terminal-space-behavior = move
 
 shell-integration = detect
-shell-integration-features = no-cursor,no-sudo,title
+shell-integration-features = no-cursor,no-sudo,title,ssh-env,ssh-terminfo
 
 app-notifications = clipboard-copy
 
@@ -323,3 +323,7 @@ auto-update = download
 auto-update-channel = tip
 
 command = /opt/homebrew/bin/fish --login
+
+split-inherit-working-directory = true
+tab-inherit-working-directory = true
+# window-inherit-working-directory = true   # or false if you want new windows to start in ~

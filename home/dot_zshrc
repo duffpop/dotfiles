@@ -1,3 +1,25 @@
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
+
+# Added by Unsloth installer
+export PATH="$HOME/.local/bin:$PATH"
+
+alias gam="/Users/duff/bin/gam7/gam"
+
+eval "$(starship init zsh)"
+
+# Emacs keymap (Ctrl+A/E/R...). Without this, EDITOR=nvim puts zsh in vi mode.
+bindkey -e
+
+# Plugins (Homebrew). Syntax highlighting must be sourced last.
+if [ -n "$HOMEBREW_PREFIX" ]; then
+  if [ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
+    source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+  fi
+  if [ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
+    ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
+    source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  fi
+fi

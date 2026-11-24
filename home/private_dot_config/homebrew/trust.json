@@ -9,11 +9,15 @@
   "trustedformulae": [
     "as-foss/mandible/mandible",
     "can1357/tap/omp",
+    "https://github.com/macadmins/contour/contour",
     "hyperb1iss/tap/unifly",
     "kavehtehrani/tap/cloudflare-speed-cli",
     "supabase/tap/supabase"
   ],
   "trustedcommands": [
     "domt4/autoupdate/autoupdate"
+  ],
+  "trustedcasks": [
+    "crmne/tap/spotifast"
   ]
 }

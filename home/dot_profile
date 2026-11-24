@@ -1,1 +1,3 @@
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+alias gam="/Users/duff/bin/gam7/gam"

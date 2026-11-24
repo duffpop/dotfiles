@@ -25,6 +25,7 @@ node = "25.2.1"
 "go:golang.org/x/tools/gopls" = "0.20.0"
 "npm:auth0-deploy-cli" = "latest"
 "npm:@anthropic-ai/claude-code" = "latest"
+"npm:fleetctl" = "latest"
 
 [settings]
 experimental = true
