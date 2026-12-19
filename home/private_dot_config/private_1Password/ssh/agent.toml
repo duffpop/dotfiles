@@ -9,3 +9,6 @@ item = "ssh_key_unraid"
 
 [[ssh-keys]]
 item = "ssh_key_pikvm"
+
+[[ssh-keys]]
+item = "ssh_key_macbook"

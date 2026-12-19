@@ -26,6 +26,7 @@ node = "25.2.1"
 "npm:auth0-deploy-cli" = "latest"
 "npm:@anthropic-ai/claude-code" = "latest"
 "npm:fleetctl" = "latest"
+"github:CampusTech/fleet-plan" = "latest"
 
 [settings]
 experimental = true
